@@ -19,6 +19,11 @@ export const LINEAGE_CHILDREN_INLINE_OFFSET =
 export const LEGACY_STATUS_LANE_CENTER = 8
 // Why: header icon+gap (22) vs. card margin+border+legacy lane+gap (23) minus pullback lands the title on the header label.
 const GROUPED_CARD_TITLE_HEADER_LABEL_OFFSET = 3
+// Why: the grouped title already sits on the project name, so status icons move by their icon-to-title distance.
+const LEGACY_STATUS_ICON_TO_TITLE = 16
+const NEW_CARD_STATUS_ICON_TO_TITLE = 22.5
+// Why: a title with no leading status starts where the legacy status slot would.
+const STATUS_LESS_TITLE_TO_PROJECT_NAME = 18
 export const PROJECT_GROUP_HEADER_BASE_PADDING = 10
 // Why: shared with project headers so titles don't shift when grouping mode changes.
 export const WORKTREE_SECTION_HEADER_PADDING_LEFT = PROJECT_GROUP_HEADER_BASE_PADDING
@@ -50,6 +55,17 @@ export function getWorktreeCardContentIndentDirect(
         GROUPED_CARD_TITLE_HEADER_LABEL_OFFSET +
         lineageIndent
     : lineageIndent
+}
+
+/** Nests a project's worktrees so their leading status icon (or title, without one) starts at the project name. */
+export function getProjectWorktreeLeadingIndent(
+  newCardStyle: boolean,
+  hasLeadingStatus: boolean
+): number {
+  if (!hasLeadingStatus) {
+    return STATUS_LESS_TITLE_TO_PROJECT_NAME
+  }
+  return newCardStyle ? NEW_CARD_STATUS_ICON_TO_TITLE : LEGACY_STATUS_ICON_TO_TITLE
 }
 
 export function getWorktreeCardContentIndent(args: {
